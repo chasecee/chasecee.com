@@ -14,12 +14,14 @@ interface Props {
   title?: string;
   description?: string;
   ogImage?: string;
+  noindex?: boolean;
 }
 
 const {
   title = "Chase Cee — Designer and Developer in Salt Lake City",
   description = "Chase Cee is a designer and developer in Salt Lake City building excellent web products front to back, from brand and UI design to full-stack engineering.",
   ogImage = "/api/og/home.png",
+  noindex = false,
 } = Astro.props;
 
 const draftMode = Astro.locals.draftMode === true;
@@ -47,6 +49,7 @@ const jsonLd = siteJsonLd({
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
     <meta
       name="theme-color"
       content="#e3ded1"
@@ -58,7 +61,7 @@ const jsonLd = siteJsonLd({
       media="(prefers-color-scheme: dark)"
     />
     <link rel="preconnect" href="https://cdn.sanity.io" />
-    <link rel="canonical" href={canonicalURL} />
+    {!noindex && <link rel="canonical" href={canonicalURL} />}
     <meta property="og:url" content={canonicalURL} />
     <meta property="og:site_name" content="Chase Cee" />
     <meta property="og:title" content={title} />
