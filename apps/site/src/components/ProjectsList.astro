@@ -252,6 +252,11 @@ const listClass = scroll
           if (label) label.textContent = next ? "Show less" : "See All";
           icon?.classList.toggle("rotate-180", next);
           if (next) {
+            document.dispatchEvent(
+              new CustomEvent("posthog:capture", {
+                detail: { event: "projects_list_expanded" },
+              }),
+            );
             header.scrollIntoView({
               behavior: reducedMotion ? "auto" : "smooth",
               block: "start",
