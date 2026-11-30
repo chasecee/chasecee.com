@@ -94,12 +94,12 @@
   "redirects": [
     {
       "source": "/studio",
-      "destination": "https://chasecee.sanity.studio",
+      "destination": "https://admin.chasecee.com",
       "permanent": false
     },
     {
       "source": "/studio/:path*",
-      "destination": "https://chasecee.sanity.studio/:path*",
+      "destination": "https://admin.chasecee.com/:path*",
       "permanent": false
     },
     {

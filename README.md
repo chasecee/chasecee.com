@@ -22,11 +22,7 @@ Sanity Studio:
 bun studio:dev
 ```
 
-Deploy Studio:
-
-```bash
-bun studio:deploy
-```
+Studio deploys to Vercel at `admin.chasecee.com`.
 
 ## Preview Editing
 
