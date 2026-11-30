@@ -1,8 +1,8 @@
 import { stegaClean } from "@sanity/client/stega";
 import urlFor from "@/sanity/sanity.image";
 import { sanitizeProjectSvg } from "@/src/utils/sanitizeProjectSvg";
-import LucideIcon from "@/src/components/icons/LucideIcon";
-import { LUCIDE_ICONS } from "@/src/components/icons/lucide";
+import Icon from "@/src/components/icons/Icon";
+import { ICONS } from "@/src/components/icons/icons";
 
 type ProjectHeroData = {
   name?: string | null;
@@ -166,8 +166,8 @@ export default function ProjectHero({
             <span className="flex h-[2.1rem] flex-row items-center justify-normal gap-1">
               {project.archived ? "Archived: " : ""}
               {shortenUrl(projectUrl)}
-              <LucideIcon
-                icon={LUCIDE_ICONS.externalLink}
+              <Icon
+                icon={ICONS.externalLink}
                 size={16}
                 className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1"
               />

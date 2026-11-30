@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import Button from "../Button";
-import LucideIcon from "../icons/LucideIcon";
-import { LUCIDE_ICONS } from "../icons/lucide";
+import Icon from "../icons/Icon";
+import { ICONS } from "../icons/icons";
 import { cleanMaybe, cleanResource } from "@chasecee/sanity-kit/astro";
 import "../../styles/embeds.css";
 import styles from "./site-mini.module.css";
@@ -189,8 +189,8 @@ export default function SiteMini({
           className="group shrink-0 gap-x-2 px-4 py-2"
         >
           Visit Site
-          <LucideIcon
-            icon={LUCIDE_ICONS.externalLink}
+          <Icon
+            icon={ICONS.externalLink}
             size={14}
             className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1"
           />
@@ -202,8 +202,8 @@ export default function SiteMini({
           data-title={label}
         >
           Expand
-          <LucideIcon
-            icon={LUCIDE_ICONS.maximize2}
+          <Icon
+            icon={ICONS.maximize2}
             size={14}
             className="transition-transform group-hover:scale-110"
           />

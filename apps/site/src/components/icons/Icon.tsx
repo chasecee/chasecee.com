@@ -1,21 +1,19 @@
-import { getLucideSvg } from "./lucide";
+import { getIconSvg, type IconSize } from "./icons";
 
-interface LucideIconProps {
+interface IconProps {
   icon: string;
-  size?: number;
+  size?: IconSize;
   className?: string;
-  strokeWidth?: number;
   ariaHidden?: boolean;
 }
 
-export default function LucideIcon({
+export default function Icon({
   icon,
   size = 24,
   className,
-  strokeWidth,
   ariaHidden = true,
-}: LucideIconProps) {
-  const svg = getLucideSvg(icon, { size, className, strokeWidth });
+}: IconProps) {
+  const svg = getIconSvg(icon, { size, className });
 
   return (
     <span

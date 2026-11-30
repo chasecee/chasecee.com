@@ -4,8 +4,8 @@ import { stegaClean } from "@sanity/client/stega";
 import generateColorPalette from "@/src/utils/colorUtils";
 import urlFor from "@/sanity/sanity.image";
 import { sanitizeProjectSvg } from "@/src/utils/sanitizeProjectSvg";
-import LucideIcon from "@/src/components/icons/LucideIcon.astro";
-import { LUCIDE_ICONS } from "@/src/components/icons/lucide";
+import Icon from "@/src/components/icons/Icon.astro";
+import { ICONS } from "@/src/components/icons/icons";
 import "../styles/embeds.css";
 
 interface Props {
@@ -249,8 +249,8 @@ const linkTitle = isExternalClient
         <span class="font-bold">{titleLabel}</span>
         {
           isExternalClient && (
-            <LucideIcon
-              icon={LUCIDE_ICONS.externalLink}
+            <Icon
+              icon={ICONS.externalLink}
               size={14}
               class="ml-1 color-current inline align-[-0.1em] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
             />

@@ -1,8 +1,8 @@
 ---
 import type { Project } from "@/types/Project";
 import ProjectCard from "@/src/components/ProjectCard.astro";
-import LucideIcon from "@/src/components/icons/LucideIcon.astro";
-import { LUCIDE_ICONS } from "@/src/components/icons/lucide";
+import Icon from "@/src/components/icons/Icon.astro";
+import { ICONS } from "@/src/components/icons/icons";
 
 interface Props {
   projects: Project[];
@@ -121,7 +121,7 @@ const listClass = scroll
               class="inline-flex transition-transform duration-200"
               data-see-all-icon
             >
-              <LucideIcon icon={LUCIDE_ICONS.chevronDown} size={16} />
+              <Icon icon={ICONS.chevronDown} size={16} />
             </span>
           </button>
         )}

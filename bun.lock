@@ -40,7 +40,6 @@
         "@tailwindcss/vite": "^4.3.3",
         "astro": "^7.1.3",
         "groq": "^6.5.0",
-        "lucide-static": "^1.25.0",
         "photoswipe": "^5.4.4",
         "react": "19.2.8",
         "react-dom": "19.2.8",
@@ -1907,7 +1906,6 @@
 
     "lru-cache": ["lru-cache@11.5.1", "", {}, "sha512-RPimw/7aMdv2oqRrxKwvZXcPfwBrn/JZ2xYcY9Hus/6LaS3VOAKVWKWgNLCFSiOm1ESXinjsDlidVU7JlnCN2A=="],
 
-    "lucide-static": ["lucide-static@1.25.0", "", {}, "sha512-uJTdyP8vxKELd+Kqk45ahUvOA1rv3Ehy6ZUP7JlBt8UJwmzHgFFts0OZNU3C6/4MDKsssgR9Jrut7GnuqGgYmg=="],
 
     "luxon": ["luxon@3.7.2", "", {}, "sha512-vtEhXh/gNjI9Yg1u4jX/0YVPMvxzHuGgCm6tC5kZyb08yjGWGnqAjGJvcXbqQR2P3MyMEFnRbpcdFS6PBcLqew=="],
 

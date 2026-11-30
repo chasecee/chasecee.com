@@ -1,6 +1,6 @@
 ---
-import LucideIcon from "@/src/components/icons/LucideIcon.astro";
-import { LUCIDE_ICONS } from "@/src/components/icons/lucide";
+import Icon from "@/src/components/icons/Icon.astro";
+import { ICONS } from "@/src/components/icons/icons";
 
 interface Props {
   href: string;
@@ -17,7 +17,7 @@ const token = Buffer.from(href).toString("base64");
   tabindex="-1"
   class="studio-egg not-prose inline-flex origin-center cursor-default border-0 bg-transparent p-0 text-current opacity-60 hover:opacity-100"
 >
-  <LucideIcon icon={LUCIDE_ICONS.asterisk} size={14} />
+  <Icon icon={ICONS.asterisk} size={14} />
 </button>
 
 <style>

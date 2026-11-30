@@ -1,8 +1,8 @@
 ---
 import SiteLayout from "@/src/layouts/SiteLayout.astro";
 import Container from "@/src/components/Container.astro";
-import LucideIcon from "@/src/components/icons/LucideIcon.astro";
-import { LUCIDE_ICONS } from "@/src/components/icons/lucide";
+import Icon from "@/src/components/icons/Icon.astro";
+import { ICONS } from "@/src/components/icons/icons";
 
 export const prerender = false;
 
@@ -32,8 +32,8 @@ Astro.response.status = 404;
           class="not-prose group mt-4 inline-flex items-center justify-center gap-x-3 rounded-[.25rem] border-0 bg-indigo-600 px-6 py-3 text-base text-white no-underline shadow-xs ring-site ring-indigo-300 transition-colors hover:bg-indigo-700 dark:bg-indigo-500/20 dark:ring-indigo-300/20 dark:hover:bg-indigo-500/35"
         >
           Take me home, country road
-          <LucideIcon
-            icon={LUCIDE_ICONS.chevronRight}
+          <Icon
+            icon={ICONS.chevronRight}
             size={12}
             class="transition-transform duration-200 [@media(hover:hover)_and_(pointer:fine)]:group-hover:translate-x-1 group-active:translate-x-1"
           />

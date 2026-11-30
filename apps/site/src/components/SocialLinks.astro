@@ -1,7 +1,7 @@
 ---
-import LucideIcon from "./icons/LucideIcon.astro";
+import Icon from "./icons/Icon.astro";
 import { GithubIcon, LinkedInIcon } from "./icons";
-import { LUCIDE_ICONS } from "./icons/lucide";
+import { ICONS } from "./icons/icons";
 
 interface Props {
   class?: string;
@@ -38,7 +38,7 @@ const { class: className } = Astro.props;
     class="focus-ring inline-flex items-center gap-1.5 opacity-70 transition-opacity hover:opacity-100"
     title="Resume"
   >
-    <LucideIcon icon={LUCIDE_ICONS.fileText} size={16} class="opacity-50" />
+    <Icon icon={ICONS.fileText} size={16} class="opacity-50" />
     <span>Resume</span>
   </a>
 </div>

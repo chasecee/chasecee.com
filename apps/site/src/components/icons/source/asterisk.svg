@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" data-aliases="studio" data-waive-angle="six even spokes need 30/60 degree lines" data-waive-off-grid="30 degree spoke ends cannot land on the grid">
+  <path d="M12 5v14"/>
+  <path d="m5.938 8.5 12.124 7"/>
+  <path d="m5.938 15.5 12.124-7"/>
+</svg>

@@ -2,8 +2,8 @@
 
 import { useState, useMemo, useCallback, useId } from "react";
 import { palette } from "@/src/components/palette";
-import LucideIcon from "@/src/components/icons/LucideIcon";
-import { LUCIDE_ICONS } from "@/src/components/icons/lucide";
+import Icon from "@/src/components/icons/Icon";
+import { ICONS } from "@/src/components/icons/icons";
 import type { Skill, SkillDotsProps } from "@/types";
 import { getSkillCount, sortSkills } from "./utils";
 
@@ -63,8 +63,8 @@ const ListView = ({ skills }: ListViewProps) => {
       const label = (
         <div className="flex min-w-0 flex-1 items-center gap-2">
           {hasChildren && (
-            <LucideIcon
-              icon={LUCIDE_ICONS.chevronRight}
+            <Icon
+              icon={ICONS.chevronRight}
               size={12}
               className={`opacity-60 transition-transform duration-200 ${isOpen ? "rotate-90" : ""}`}
             />

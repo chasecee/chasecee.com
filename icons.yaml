@@ -1,0 +1,18 @@
+product: Portfolio site of Chase Cee, a designer-developer; for clients and collaborators
+personality: [friendly, crafted, warm]
+sizes: [12, 14, 16, 24]
+dir: apps/site/src/components/icons
+avoid: [letters or numbers inside icons]
+dna:
+  style: outline
+  stroke: 2.5  # heavier than the 1.5–2 presets to match Rubik 500 and the chunky logo
+  grid: 24
+  padding: 1  # file-text is inset 0.25 top/bottom so the 2.5 stroke keeps it
+  keylines: { circle: 20, square: 18, portrait: [16, 20], landscape: [20, 16] }
+  corners: { family: squircle, radius: { large: 3, small: 1.5 }, largeThreshold: 8 }
+  caps: round
+  joins: round
+  angles: [0, 45, 90]
+  detail: low
+  minGap: 2
+  badge: { position: bottom-right, size: 8, gap: 2 }
