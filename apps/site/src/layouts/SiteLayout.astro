@@ -8,6 +8,7 @@ import {
 } from "@chasecee/sanity-kit/astro/visual-editing";
 import { STUDIO_URL } from "@/sanity/studio-url";
 import { siteJsonLd } from "@/src/utils/seo";
+import PostHog from "../components/posthog.astro";
 import "../styles/globals.css";
 
 interface Props {
@@ -47,6 +48,7 @@ const jsonLd = siteJsonLd({
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <PostHog />
     <title>{title}</title>
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex" />}
@@ -121,6 +123,31 @@ const jsonLd = siteJsonLd({
       <slot />
     </div>
     <script is:inline>
+      if (!window.__posthogActionCaptureBound) {
+        window.__posthogActionCaptureBound = true;
+        const capture = (eventName, properties) => {
+          window.posthog?.capture(eventName, properties);
+        };
+
+        document.addEventListener("click", (event) => {
+          const target =
+            event.target instanceof Element
+              ? event.target.closest("[data-posthog-event]")
+              : null;
+          const eventName = target?.getAttribute("data-posthog-event");
+          if (!eventName) return;
+
+          const source = target.getAttribute("data-posthog-source");
+          capture(eventName, source ? { source } : undefined);
+        });
+
+        document.addEventListener("posthog:capture", (event) => {
+          const detail = event instanceof CustomEvent ? event.detail : null;
+          if (!detail?.event) return;
+          capture(detail.event, detail.properties);
+        });
+      }
+
       document.addEventListener(
         "load",
         (event) => {
