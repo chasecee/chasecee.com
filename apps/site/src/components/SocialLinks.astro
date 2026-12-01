@@ -17,6 +17,8 @@ const { class: className } = Astro.props;
     rel="noopener noreferrer"
     class="focus-ring inline-flex items-center gap-1.5 opacity-70 transition-opacity hover:opacity-100"
     title="GitHub"
+    data-posthog-event="social_link_opened"
+    data-posthog-source="github"
   >
     <GithubIcon size={16} className="opacity-50" />
     <span>GitHub</span>
@@ -27,6 +29,8 @@ const { class: className } = Astro.props;
     rel="noopener noreferrer"
     class="focus-ring inline-flex items-center gap-1.5 opacity-70 transition-opacity hover:opacity-100"
     title="LinkedIn"
+    data-posthog-event="social_link_opened"
+    data-posthog-source="linkedin"
   >
     <LinkedInIcon size={16} className="opacity-50" />
     <span>LinkedIn</span>
@@ -37,6 +41,8 @@ const { class: className } = Astro.props;
     rel="noopener noreferrer"
     class="focus-ring inline-flex items-center gap-1.5 opacity-70 transition-opacity hover:opacity-100"
     title="Resume"
+    data-posthog-event="social_link_opened"
+    data-posthog-source="resume"
   >
     <LucideIcon icon={LUCIDE_ICONS.fileText} size={16} class="opacity-50" />
     <span>Resume</span>

@@ -161,6 +161,8 @@ export default function ProjectHero({
             title={cleanName}
             target="_blank"
             rel="noopener"
+            data-posthog-event="project_website_opened"
+            data-posthog-source="project_hero"
             className={`group ${hasSiteMini ? "md:hidden" : ""}`}
           >
             <span className="flex h-[2.1rem] flex-row items-center justify-normal gap-1">

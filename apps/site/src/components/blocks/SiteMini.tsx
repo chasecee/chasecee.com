@@ -186,6 +186,8 @@ export default function SiteMini({
           href={href}
           target="_blank"
           rel="noopener"
+          data-posthog-event="project_website_opened"
+          data-posthog-source="project_preview"
           className="group shrink-0 gap-x-2 px-4 py-2"
         >
           Visit Site
@@ -198,6 +200,7 @@ export default function SiteMini({
         <Button
           className="group shrink-0 gap-x-2 px-4 py-2"
           data-site-mini-open
+          data-posthog-event="project_preview_expanded"
           data-src={src}
           data-title={label}
         >

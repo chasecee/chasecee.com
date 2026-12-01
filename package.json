@@ -12,7 +12,6 @@
     "preview": "bun run --filter site preview",
     "sync": "bun update \"@chasecee/sanity-kit@github:chasecee/sanity-kit\" && bun install",
     "studio:dev": "bun run --filter admin dev",
-    "studio:deploy": "bun run --filter admin deploy",
     "site:dev": "bun run --filter site dev",
     "typegen": "bun run --filter admin typegen",
     "convert-webp": "bun scripts/convert-to-webp.mjs",
@@ -26,7 +25,7 @@
   },
   "dependencies": {
     "@chasecee/sanity-kit": "github:chasecee/sanity-kit",
-    "@sanity/blueprints": "^0.22.0"
+    "@sanity/blueprints": "^0.35.0"
   },
   "devDependencies": {},
   "overrides": {

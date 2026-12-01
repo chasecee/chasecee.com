@@ -177,6 +177,8 @@ export default function MusicPlayers({
                 aria-selected={selected}
                 aria-controls={`${reactId}-panel`}
                 tabIndex={selected ? 0 : -1}
+                data-posthog-event="music_platform_selected"
+                data-posthog-source={tab.kind}
                 className={`focus-ring -mb-px border-b pb-2 text-sm tracking-wide transition-colors ${
                   selected
                     ? "border-current text-current"

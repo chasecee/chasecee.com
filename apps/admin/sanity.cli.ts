@@ -18,9 +18,6 @@ export default defineCliConfig({
     projectId: "lgevplo8",
     dataset: "production",
   },
-  deployment: {
-    appId: "ksqu42puhnbcxg35cnckoug9",
-  },
   ...kitTypegenConfig(),
   vite: (config) => {
     if (!useLocalKit) return config;

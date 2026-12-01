@@ -27,6 +27,7 @@ import {
   configureStudioPreviewUrls,
   kitStudioConfig,
 } from "@chasecee/sanity-kit/studio";
+import { posthogPlugin } from "./plugins/posthog";
 
 configureStudioPreviewUrls({
   siteUrl: "https://chasecee.com",
@@ -154,6 +155,7 @@ export default defineConfig({
   title: "Cee App",
   apiVersion: "2023-07-12",
   plugins: [
+    posthogPlugin(),
     structureTool({
       structure: (S, context) => {
         return S.list()

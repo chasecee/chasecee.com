@@ -94,13 +94,73 @@
   "redirects": [
     {
       "source": "/studio",
-      "destination": "https://chasecee.sanity.studio",
+      "destination": "https://admin.chasecee.com",
       "permanent": false
     },
     {
       "source": "/studio/:path*",
-      "destination": "https://chasecee.sanity.studio/:path*",
+      "destination": "https://admin.chasecee.com/:path*",
       "permanent": false
+    },
+    {
+      "source": "/contact",
+      "destination": "/about#contact",
+      "permanent": true
+    },
+    {
+      "source": "/contact/",
+      "destination": "/about#contact",
+      "permanent": true
+    },
+    {
+      "source": "/projects",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/projects/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/projects/cut-calculator",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/projects/cut-calculator/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/projects/inmoment",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/projects/inmoment/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/projects/strider-intel",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/projects/strider-intel/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/projects/custom-dashboard",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/projects/custom-dashboard/",
+      "destination": "/",
+      "permanent": true
     }
   ]
 }
