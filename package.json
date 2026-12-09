@@ -18,7 +18,6 @@
     "music:audit": "bun scripts/music-audit.ts",
     "site:audit": "bun scripts/site-audit.ts",
     "music:apply": "bun scripts/music-apply.ts",
-    "logo:morph": "bun run --filter site logo:morph",
     "blueprints:plan": "bunx sanity@latest blueprints plan",
     "blueprints:deploy": "bunx sanity@latest blueprints deploy",
     "blueprints:destroy": "bunx sanity@latest blueprints destroy"

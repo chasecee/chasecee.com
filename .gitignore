@@ -41,6 +41,3 @@ yarn-error.log*
 
 # typescript
 *.tsbuildinfo
-
-# logo morph font cache
-/apps/site/scripts/.cache/
