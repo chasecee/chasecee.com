@@ -1,41 +1,31 @@
 # Logo Header Layer Contract
 
-This document captures the current header/logo layering model with a single-path Kapow backdrop.
+Static header/logo layering model for the Cherry Bomb wordmark.
 
 ## Visual intent
 
 - The logo stays skewed so it extends beyond the header edges.
 - Per-letter border strokes and the header border read as one continuous system.
 - Per-letter inner strokes create padding between glyph fill and border stroke.
-- Kapow is one morphing backdrop path inside the same SVG as the glyphs.
 
 ## Required z-stack
 
 Highest to lowest paint order:
 
-1. `logo svg glyph paths`
-2. `logo svg kapow path`
-3. `logo border inner`
-4. `header inner`
-5. `logo border`
-6. `header border`
+1. `logo svg glyph paths` (`z-5`)
+2. `logo border inner` (`z-4`)
+3. `header inner` (`z-3`)
+4. `logo border` (`z-2`)
+5. `header border` (`z-1`)
 
 ## Layer placement model
 
-- `header border` and `header inner` remain in `Header.astro`.
-- `logo border` and `logo border inner` render through header-level portal roots so they can interleave with `header inner`.
-- The logo island renders one `ChaseCeeLogo` SVG containing both Kapow and glyph paths.
-- All three morphing systems (glyph fill + border mirrors + Kapow backdrop) are driven by the same rAF step.
-
-## Morph data
-
-- Glyph morph source remains `variants/morphData.js`.
-- Kapow morph source is deterministic 200-point variant data in `components/logo/kapowMorph.ts`.
-- Kapow path topology is shared across variants so interpolation stays clean.
+- All five layers render statically in `apps/site/src/components/Header.astro` using `apps/site/src/components/logo/ChaseCeeLogo.astro`.
+- The `border` and `border-inner` overlay containers mirror the header's flex alignment and left padding so all three SVG layers align without JavaScript.
 
 ## Stroke width controls
 
-File: `apps/site/src/styles/logo.css`
+File: `apps/site/src/components/logo/logo.css`
 
 - `--logo-padding-stroke`: per-letter halo thickness.
 - `--logo-border-stroke`: outer border thickness.

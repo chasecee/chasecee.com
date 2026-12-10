@@ -6,8 +6,7 @@
     "dev": "astro dev --force",
     "build": "astro build",
     "preview": "astro preview",
-    "typegen": "cd ../admin && bunx sanity typegen generate",
-    "logo:morph": "bun scripts/bake-logo-morph.ts"
+    "typegen": "cd ../admin && bunx sanity typegen generate"
   },
   "browserslist": [
     "chrome >= 91",
@@ -41,7 +40,6 @@
     "@portabletext/types": "^4.0.2",
     "@types/react": "^19.2.17",
     "@types/react-dom": "^19.2.3",
-    "fontkit": "^2.0.4",
     "typescript": "~5.9.3"
   }
 }
