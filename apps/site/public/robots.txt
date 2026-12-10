@@ -5,5 +5,6 @@ Disallow: /api/draft-mode/
 Disallow: /api/revalidate
 Disallow: /ChaseChristensen-Resume-2025.pdf
 Disallow: /Chase-Christensen-Resume-2023.pdf
+Disallow: /Chase_Christensen_Resume-2026.pdf
 
 Sitemap: https://chasecee.com/sitemap.xml
