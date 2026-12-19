@@ -5,7 +5,7 @@
     "moduleResolution": "Bundler",
     "strict": true,
     "skipLibCheck": true,
-    "types": ["astro/client"],
+    "types": ["astro/client", "node"],
     "jsx": "react-jsx",
     "jsxImportSource": "react",
     "paths": {

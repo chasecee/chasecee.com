@@ -10,6 +10,7 @@
     "dev": "node scripts/dev.mjs",
     "build": "bun run --filter site build",
     "preview": "bun run --filter site preview",
+    "test:e2e": "bunx playwright test",
     "sync": "bun update \"@chasecee/sanity-kit@github:chasecee/sanity-kit\" && bun install",
     "studio:dev": "bun run --filter admin dev",
     "site:dev": "bun run --filter site dev",
@@ -24,11 +25,13 @@
   },
   "dependencies": {
     "@chasecee/sanity-kit": "github:chasecee/sanity-kit",
-    "@sanity/blueprints": "^0.35.0"
+    "@sanity/blueprints": "^0.41.2"
   },
-  "devDependencies": {},
+  "devDependencies": {
+    "@playwright/test": "^1.66.1"
+  },
   "overrides": {
-    "react": "19.2.8",
-    "react-dom": "19.2.8"
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
   }
 }

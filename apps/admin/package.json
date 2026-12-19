@@ -4,19 +4,19 @@
   "scripts": {
     "dev": "sanity dev",
     "build": "sanity build",
-    "typegen": "sanity schema extract && sanity typegen generate"
+    "typegen": "sanity schema extract --force && sanity typegen generate"
   },
   "dependencies": {
     "@chasecee/sanity-kit": "github:chasecee/sanity-kit",
-    "@sanity/code-input": "^7.2.8",
-    "@sanity/color-input": "^6.0.14",
-    "@sanity/icons": "^5.1.0",
-    "@sanity/orderable-document-list": "^2.0.12",
-    "posthog-js": "^1.456.2",
-    "react": "19.2.8",
-    "react-dom": "19.2.8",
-    "sanity": "^6.5.0",
-    "sanity-plugin-media": "^6.0.0",
-    "styled-components": "^6.4.3"
+    "@sanity/code-input": "^8.0.2",
+    "@sanity/color-input": "^7.0.2",
+    "@sanity/icons": "^5.4.1",
+    "@sanity/orderable-document-list": "^3.0.3",
+    "posthog-js": "^1.467.2",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "sanity": "^7.1.0",
+    "sanity-plugin-media": "^7.1.2",
+    "styled-components": "^6.7.0"
   }
 }

@@ -6,6 +6,9 @@
 
 # testing
 /coverage
+/playwright-report/
+/test-results/
+/.auth/
 
 # astro
 /dist/
@@ -41,3 +44,4 @@ yarn-error.log*
 
 # typescript
 *.tsbuildinfo
+.cache/

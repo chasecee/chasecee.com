@@ -5,7 +5,6 @@ import react from "@astrojs/react";
 import vercel from "@astrojs/vercel";
 import tailwindcss from "@tailwindcss/vite";
 import wasm from "vite-plugin-wasm";
-import topLevelAwait from "vite-plugin-top-level-await";
 import {
   ensureLocalKit,
   localKit,
@@ -75,7 +74,7 @@ export default defineConfig({
     plugins: [tailwindcss()],
     worker: {
       format: "es",
-      plugins: () => [wasm(), topLevelAwait()],
+      plugins: () => [wasm()],
     },
     optimizeDeps: { exclude: ["@dimforge/rapier2d"] },
   },

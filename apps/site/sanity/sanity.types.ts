@@ -479,6 +479,23 @@ export type Music = {
   orderRank?: string;
 };
 
+export type MediaFolderReference = {
+  _ref: string;
+  _type: "reference";
+  _weak?: boolean;
+  [internalGroqTypeReferenceTo]?: "media.folder";
+};
+
+export type MediaFolder = {
+  _id: string;
+  _type: "media.folder";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  name?: string;
+  parent?: MediaFolderReference;
+};
+
 export type MediaTag = {
   _id: string;
   _type: "media.tag";
@@ -646,7 +663,7 @@ export type Geopoint = {
   alt?: number;
 };
 
-export type AllSanitySchemaTypes = Ratio | SanityFileAssetReference | MediaMedia | SanityImageAssetReference | Poster | Columns | SiteMini | Spotify | Embed | Skills | ProjectReference | PageReference | MusicReference | Project | Color | Code | SanityImageCrop | SanityImageHotspot | Page | Slug | Music | MediaTag | Gallery | GalleryVideo | GalleryImage | RgbaColor | HsvaColor | HslaColor | SanityImagePaletteSwatch | SanityImagePalette | SanityImageDimensions | SanityImageMetadata | SanityFileAsset | SanityAssetSourceData | SanityImageAsset | Geopoint;
+export type AllSanitySchemaTypes = Ratio | SanityFileAssetReference | MediaMedia | SanityImageAssetReference | Poster | Columns | SiteMini | Spotify | Embed | Skills | ProjectReference | PageReference | MusicReference | Project | Color | Code | SanityImageCrop | SanityImageHotspot | Page | Slug | Music | MediaFolderReference | MediaFolder | MediaTag | Gallery | GalleryVideo | GalleryImage | RgbaColor | HsvaColor | HslaColor | SanityImagePaletteSwatch | SanityImagePalette | SanityImageDimensions | SanityImageMetadata | SanityFileAsset | SanityAssetSourceData | SanityImageAsset | Geopoint;
 
 // Source: ../site/sanity/queries.ts
 // Variable: PROJECT_QUERY
@@ -1828,7 +1845,7 @@ export type PAGES_QUERY_RESULT = Array<{
   _id: string;
   _createdAt: string;
   title: string | null;
-  slug: string | null;
+  slug: string;
 }>;
 
 // Source: ../site/sanity/queries.ts
@@ -2181,4 +2198,22 @@ export type PAGE_QUERY_RESULT = {
     markDefs: null;
   }> | null;
 } | null;
+
+// Query TypeMap
+declare global {
+  interface SanityQueries {
+    "*[_type == \"project\" && slug.current == $slug][0]{\n  _id,\n  _type,\n  \"isDraft\": _id in path(\"drafts.**\") || _originalId in path(\"drafts.**\"),\n  _createdAt,\n  name,\n  \"slug\": slug.current,\n  \"image\": image.asset->url,\n  type,\n  subtitle,\n  svgcode,\n  url,\n  archived,\n  orderRank,\n  \"leadIn\": leadIn[]{\n  ...,\n  markDefs[]{\n  ...,\n  _type == \"internalLink\" => {\n    \"slug\": @.reference->slug.current,\n    \"refType\": @.reference->_type\n  },\n  _type == \"link\" => {\n    ...,\n  }\n},\n  _type == \"media\" => {\n  ...,\n  media{\n    ...,\n    asset->{\n  _id,\n  url,\n  mimeType,\n  originalFilename,\n  size\n}\n  }\n},\n  _type == \"videoFile\" => {\n  ...,\n  asset->{\n  _id,\n  url,\n  mimeType,\n  originalFilename,\n  size\n},\n  poster{\n  ...,\n  asset->{\n    _id,\n    url,\n    mimeType,\n    metadata{\n      dimensions\n    }\n  }\n}\n},\n  _type == \"gallery\" => {\n  ...,\n  images[]{\n    ...,\n    _type == \"galleryVideo\" => {\n      ...,\n      asset->{\n  _id,\n  url,\n  mimeType,\n  originalFilename,\n  size\n},\n      poster{\n  ...,\n  asset->{\n    _id,\n    url,\n    mimeType,\n    metadata{\n      dimensions\n    }\n  }\n}\n    }\n  }\n},\n  _type == \"columns\" => {\n    ...,\n    columns[]{\n      ...,\n      content[]{\n        ...,\n        markDefs[]{\n  ...,\n  _type == \"internalLink\" => {\n    \"slug\": @.reference->slug.current,\n    \"refType\": @.reference->_type\n  },\n  _type == \"link\" => {\n    ...,\n  }\n},\n        _type == \"media\" => {\n  ...,\n  media{\n    ...,\n    asset->{\n  _id,\n  url,\n  mimeType,\n  originalFilename,\n  size\n}\n  }\n},\n        _type == \"videoFile\" => {\n  ...,\n  asset->{\n  _id,\n  url,\n  mimeType,\n  originalFilename,\n  size\n},\n  poster{\n  ...,\n  asset->{\n    _id,\n    url,\n    mimeType,\n    metadata{\n      dimensions\n    }\n  }\n}\n},\n        _type == \"gallery\" => {\n  ...,\n  images[]{\n    ...,\n    _type == \"galleryVideo\" => {\n      ...,\n      asset->{\n  _id,\n  url,\n  mimeType,\n  originalFilename,\n  size\n},\n      poster{\n  ...,\n  asset->{\n    _id,\n    url,\n    mimeType,\n    metadata{\n      dimensions\n    }\n  }\n}\n    }\n  }\n}\n      }\n    }\n  }\n},\n  \"content\": content[]{\n  ...,\n  markDefs[]{\n  ...,\n  _type == \"internalLink\" => {\n    \"slug\": @.reference->slug.current,\n    \"refType\": @.reference->_type\n  },\n  _type == \"link\" => {\n    ...,\n  }\n},\n  _type == \"media\" => {\n  ...,\n  media{\n    ...,\n    asset->{\n  _id,\n  url,\n  mimeType,\n  originalFilename,\n  size\n}\n  }\n},\n  _type == \"videoFile\" => {\n  ...,\n  asset->{\n  _id,\n  url,\n  mimeType,\n  originalFilename,\n  size\n},\n  poster{\n  ...,\n  asset->{\n    _id,\n    url,\n    mimeType,\n    metadata{\n      dimensions\n    }\n  }\n}\n},\n  _type == \"gallery\" => {\n  ...,\n  images[]{\n    ...,\n    _type == \"galleryVideo\" => {\n      ...,\n      asset->{\n  _id,\n  url,\n  mimeType,\n  originalFilename,\n  size\n},\n      poster{\n  ...,\n  asset->{\n    _id,\n    url,\n    mimeType,\n    metadata{\n      dimensions\n    }\n  }\n}\n    }\n  }\n},\n  _type == \"columns\" => {\n    ...,\n    columns[]{\n      ...,\n      content[]{\n        ...,\n        markDefs[]{\n  ...,\n  _type == \"internalLink\" => {\n    \"slug\": @.reference->slug.current,\n    \"refType\": @.reference->_type\n  },\n  _type == \"link\" => {\n    ...,\n  }\n},\n        _type == \"media\" => {\n  ...,\n  media{\n    ...,\n    asset->{\n  _id,\n  url,\n  mimeType,\n  originalFilename,\n  size\n}\n  }\n},\n        _type == \"videoFile\" => {\n  ...,\n  asset->{\n  _id,\n  url,\n  mimeType,\n  originalFilename,\n  size\n},\n  poster{\n  ...,\n  asset->{\n    _id,\n    url,\n    mimeType,\n    metadata{\n      dimensions\n    }\n  }\n}\n},\n        _type == \"gallery\" => {\n  ...,\n  images[]{\n    ...,\n    _type == \"galleryVideo\" => {\n      ...,\n      asset->{\n  _id,\n  url,\n  mimeType,\n  originalFilename,\n  size\n},\n      poster{\n  ...,\n  asset->{\n    _id,\n    url,\n    mimeType,\n    metadata{\n      dimensions\n    }\n  }\n}\n    }\n  }\n}\n      }\n    }\n  }\n}\n}": PROJECT_QUERY_RESULT;
+    "*[_type == \"project\"] | order(orderRank) {\n  _id,\n  _type,\n  \"isDraft\": _id in path(\"drafts.**\") || _originalId in path(\"drafts.**\"),\n  _createdAt,\n  name,\n  \"slug\": slug.current,\n  \"image\": image.asset->url,\n  archived,\n  type,\n  svgcode,\n  subtitle,\n  color,\n  displayType,\n  embedUrl,\n  aspectRatio,\n  url\n}": PROJECTS_QUERY_RESULT;
+    "*[_type == \"project\" && type == \"personal\"] | order(orderRank) {\n  _id,\n  _type,\n  \"isDraft\": _id in path(\"drafts.**\") || _originalId in path(\"drafts.**\"),\n  _createdAt,\n  name,\n  \"slug\": slug.current,\n  \"image\": image.asset->url,\n  archived,\n  type,\n  svgcode,\n  subtitle,\n  color,\n  displayType,\n  embedUrl,\n  aspectRatio,\n  url\n}": PERSONAL_PROJECTS_QUERY_RESULT;
+    "*[_type == \"project\" && type == \"client\"] | order(orderRank) {\n  _id,\n  _type,\n  \"isDraft\": _id in path(\"drafts.**\") || _originalId in path(\"drafts.**\"),\n  _createdAt,\n  name,\n  \"slug\": slug.current,\n  \"image\": image.asset->url,\n  archived,\n  type,\n  svgcode,\n  subtitle,\n  color,\n  displayType,\n  embedUrl,\n  aspectRatio,\n  url\n}": CLIENT_PROJECTS_QUERY_RESULT;
+    "*[_type == \"music\"] | order(orderRank) {\n  _id,\n  _type,\n  \"isDraft\": _id in path(\"drafts.**\") || _originalId in path(\"drafts.**\"),\n  _createdAt,\n  \"slug\": coalesce(slug.current, _id),\n  bandName,\n  albumName,\n  releaseYear,\n  \"albumArt\": albumArt.asset->url,\n  \"albumArtAlt\": albumArt.alt,\n  links,\n  embeds\n}": MUSIC_LIST_QUERY_RESULT;
+    "*[_type == \"music\" && (slug.current == $slug || _id == $slug)][0] {\n  _id,\n  _type,\n  \"isDraft\": _id in path(\"drafts.**\") || _originalId in path(\"drafts.**\"),\n  _createdAt,\n  \"slug\": coalesce(slug.current, _id),\n  bandName,\n  albumName,\n  releaseYear,\n  \"albumArt\": albumArt.asset->url,\n  \"albumArtAlt\": albumArt.alt,\n  links,\n  embeds,\n  \"content\": content[]{\n  ...,\n  markDefs[]{\n  ...,\n  _type == \"internalLink\" => {\n    \"slug\": @.reference->slug.current,\n    \"refType\": @.reference->_type\n  },\n  _type == \"link\" => {\n    ...,\n  }\n},\n  _type == \"media\" => {\n  ...,\n  media{\n    ...,\n    asset->{\n  _id,\n  url,\n  mimeType,\n  originalFilename,\n  size\n}\n  }\n},\n  _type == \"videoFile\" => {\n  ...,\n  asset->{\n  _id,\n  url,\n  mimeType,\n  originalFilename,\n  size\n},\n  poster{\n  ...,\n  asset->{\n    _id,\n    url,\n    mimeType,\n    metadata{\n      dimensions\n    }\n  }\n}\n},\n  _type == \"gallery\" => {\n  ...,\n  images[]{\n    ...,\n    _type == \"galleryVideo\" => {\n      ...,\n      asset->{\n  _id,\n  url,\n  mimeType,\n  originalFilename,\n  size\n},\n      poster{\n  ...,\n  asset->{\n    _id,\n    url,\n    mimeType,\n    metadata{\n      dimensions\n    }\n  }\n}\n    }\n  }\n},\n  _type == \"columns\" => {\n    ...,\n    columns[]{\n      ...,\n      content[]{\n        ...,\n        markDefs[]{\n  ...,\n  _type == \"internalLink\" => {\n    \"slug\": @.reference->slug.current,\n    \"refType\": @.reference->_type\n  },\n  _type == \"link\" => {\n    ...,\n  }\n},\n        _type == \"media\" => {\n  ...,\n  media{\n    ...,\n    asset->{\n  _id,\n  url,\n  mimeType,\n  originalFilename,\n  size\n}\n  }\n},\n        _type == \"videoFile\" => {\n  ...,\n  asset->{\n  _id,\n  url,\n  mimeType,\n  originalFilename,\n  size\n},\n  poster{\n  ...,\n  asset->{\n    _id,\n    url,\n    mimeType,\n    metadata{\n      dimensions\n    }\n  }\n}\n},\n        _type == \"gallery\" => {\n  ...,\n  images[]{\n    ...,\n    _type == \"galleryVideo\" => {\n      ...,\n      asset->{\n  _id,\n  url,\n  mimeType,\n  originalFilename,\n  size\n},\n      poster{\n  ...,\n  asset->{\n    _id,\n    url,\n    mimeType,\n    metadata{\n      dimensions\n    }\n  }\n}\n    }\n  }\n}\n      }\n    }\n  }\n}\n}": MUSIC_BY_SLUG_QUERY_RESULT;
+    "*[_type == \"page\" && defined(slug.current)]{\n  _id,\n  _createdAt,\n  title,\n  \"slug\": slug.current\n}": PAGES_QUERY_RESULT;
+    "*[_type == \"page\" && slug.current == $slug][0]{\n  _id,\n  _createdAt,\n  title,\n  subtitle,\n  \"slug\": slug.current,\n  content[]{\n  ...,\n  markDefs[]{\n  ...,\n  _type == \"internalLink\" => {\n    \"slug\": @.reference->slug.current,\n    \"refType\": @.reference->_type\n  },\n  _type == \"link\" => {\n    ...,\n  }\n},\n  _type == \"media\" => {\n  ...,\n  media{\n    ...,\n    asset->{\n  _id,\n  url,\n  mimeType,\n  originalFilename,\n  size\n}\n  }\n},\n  _type == \"videoFile\" => {\n  ...,\n  asset->{\n  _id,\n  url,\n  mimeType,\n  originalFilename,\n  size\n},\n  poster{\n  ...,\n  asset->{\n    _id,\n    url,\n    mimeType,\n    metadata{\n      dimensions\n    }\n  }\n}\n},\n  _type == \"gallery\" => {\n  ...,\n  images[]{\n    ...,\n    _type == \"galleryVideo\" => {\n      ...,\n      asset->{\n  _id,\n  url,\n  mimeType,\n  originalFilename,\n  size\n},\n      poster{\n  ...,\n  asset->{\n    _id,\n    url,\n    mimeType,\n    metadata{\n      dimensions\n    }\n  }\n}\n    }\n  }\n},\n  _type == \"columns\" => {\n    ...,\n    columns[]{\n      ...,\n      content[]{\n        ...,\n        markDefs[]{\n  ...,\n  _type == \"internalLink\" => {\n    \"slug\": @.reference->slug.current,\n    \"refType\": @.reference->_type\n  },\n  _type == \"link\" => {\n    ...,\n  }\n},\n        _type == \"media\" => {\n  ...,\n  media{\n    ...,\n    asset->{\n  _id,\n  url,\n  mimeType,\n  originalFilename,\n  size\n}\n  }\n},\n        _type == \"videoFile\" => {\n  ...,\n  asset->{\n  _id,\n  url,\n  mimeType,\n  originalFilename,\n  size\n},\n  poster{\n  ...,\n  asset->{\n    _id,\n    url,\n    mimeType,\n    metadata{\n      dimensions\n    }\n  }\n}\n},\n        _type == \"gallery\" => {\n  ...,\n  images[]{\n    ...,\n    _type == \"galleryVideo\" => {\n      ...,\n      asset->{\n  _id,\n  url,\n  mimeType,\n  originalFilename,\n  size\n},\n      poster{\n  ...,\n  asset->{\n    _id,\n    url,\n    mimeType,\n    metadata{\n      dimensions\n    }\n  }\n}\n    }\n  }\n}\n      }\n    }\n  }\n}\n}": PAGE_QUERY_RESULT;
+  }
+}
+// Lets @sanity/client releases that predate the global registry read it too
+declare module "@sanity/client" {
+  interface SanityQueries extends globalThis.SanityQueries {}
+}
 
