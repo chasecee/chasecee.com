@@ -11,7 +11,7 @@
     "build": "bun run --filter site build",
     "preview": "bun run --filter site preview",
     "test:e2e": "bunx playwright test",
-    "sync": "bun update \"@chasecee/sanity-kit@github:chasecee/sanity-kit\" && bun install",
+    "sync": "bun update -r \"@chasecee/sanity-kit@github:chasecee/sanity-kit\" && bun install",
     "studio:dev": "bun run --filter admin dev",
     "site:dev": "bun run --filter site dev",
     "typegen": "bun run --filter admin typegen",
