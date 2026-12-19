@@ -8,11 +8,11 @@
           "name": "JS/TS",
           "children": [
             { "name": "Vanilla JS", "value": 10 },
+            { "name": "TypeScript", "value": 10 },
             { "name": "React", "value": 9 },
             { "name": "NextJS", "value": 9 },
-            { "name": "TypeScript", "value": 9 },
-            { "name": "Astro", "value": 5 },
-            { "name": "APIs/REST", "value": 7 },
+            { "name": "Astro", "value": 9 },
+            { "name": "APIs/REST", "value": 9 },
             { "name": "GraphQL", "value": 8 },
             { "name": "Web Workers", "value": 4 }
           ]
@@ -21,55 +21,74 @@
           "name": "Build / Tooling",
           "children": [
             { "name": "CI/CD Pipelines", "value": 9 },
-            { "name": "Bitbucket Pipelines", "value": 7 },
+            { "name": "Bun", "value": 9 },
+            { "name": "GitLab CI", "value": 9 },
             { "name": "Node.js", "value": 8 },
-            { "name": "Vite", "value": 6 },
-            { "name": "Webpack", "value": 5 },
-            { "name": "Grunt/Gulp", "value": 4 }
+            { "name": "Vite", "value": 8 },
+            { "name": "Webpack", "value": 6 }
           ]
         },
         {
-          "name": "WordPress / CMS",
+          "name": "CMS",
           "children": [
             { "name": "Custom Themes", "value": 10 },
             { "name": "Custom Plugins", "value": 9 },
             { "name": "Headless WP + GraphQL", "value": 8 },
+            { "name": "Drupal 7", "value": 8 },
+            { "name": "Sanity.io", "value": 7 },
             { "name": "Woocommerce", "value": 6 },
-            { "name": "Yoast SEO", "value": 5 },
-            { "name": "Sanity.io", "value": 6 },
-            { "name": "Directus", "value": 3 },
-            { "name": "HubSpot", "value": 3 },
-            { "name": "Squarespace", "value": 2 }
+            { "name": "Yoast SEO", "value": 5 }
           ]
         },
         {
           "name": "CSS",
           "children": [
             { "name": "Tailwind", "value": 10 },
-            { "name": "SASS", "value": 8 },
-            { "name": "Motion/Framer", "value": 6 },
-            { "name": "Bootstrap", "value": 8 },
             { "name": "Centering a div", "value": 10 },
-            { "name": "Shadcn/UI", "value": 8 }
+            { "name": "SASS", "value": 8 },
+            { "name": "Shadcn/UI", "value": 8 },
+            { "name": "Bootstrap", "value": 7 },
+            { "name": "Motion/Framer", "value": 6 }
           ]
         },
         {
           "name": "Sysadmin / DevOps",
           "children": [
-            { "name": "AWS", "value": 8 },
+            { "name": "AWS", "value": 9 },
+            { "name": "CloudFormation / IaC", "value": 9 },
+            { "name": "Docker / ECS", "value": 8 },
+            { "name": "CloudFront / WAF", "value": 8 },
             { "name": "Cloudflare", "value": 8 },
             { "name": "Netlify", "value": 7 },
+            { "name": "Server Management", "value": 7 },
             { "name": "Vercel", "value": 6 },
-            { "name": "Server Management", "value": 6 },
             { "name": "Nginx", "value": 6 },
-            { "name": "Apache", "value": 4 }
+            { "name": "Apache", "value": 6 }
+          ]
+        },
+        {
+          "name": "Testing / QA",
+          "children": [
+            { "name": "Playwright", "value": 9 },
+            { "name": "Maestro", "value": 7 },
+            { "name": "Accessibility (a11y)", "value": 7 }
+          ]
+        },
+        {
+          "name": "Mobile",
+          "children": [
+            { "name": "Cordova", "value": 7 },
+            { "name": "Fastlane / Store Releases", "value": 7 },
+            { "name": "React Native", "value": 6 }
           ]
         },
         {
           "name": "Backend / Scripting",
           "children": [
             { "name": "PHP", "value": 10 },
-            { "name": "FastAPI", "value": 7 },
+            { "name": "Bash / Shell", "value": 8 },
+            { "name": "AI / RAG (Bedrock)", "value": 7 },
+            { "name": "FastAPI", "value": 6 },
             { "name": "Python", "value": 6 },
             { "name": "C", "value": 3 }
           ]
@@ -78,19 +97,20 @@
           "name": "Hardware / Embedded",
           "children": [
             { "name": "Raspberry Pi", "value": 8 },
-            { "name": "ESP32", "value": 6 },
-            { "name": "RP2040", "value": 5 },
             { "name": "SPI Displays", "value": 7 },
-            { "name": "3D‑Printed Fixtures", "value": 6 }
+            { "name": "ESP32", "value": 6 },
+            { "name": "3D‑Printed Fixtures", "value": 6 },
+            { "name": "RP2040", "value": 5 }
           ]
         },
         {
           "name": "Web Performance",
           "children": [
-            { "name": "SEO", "value": 7 },
             { "name": "Pagespeed", "value": 10 },
-            { "name": "Web Vitals", "value": 8 },
             { "name": "Lighthouse", "value": 9 },
+            { "name": "Web Vitals", "value": 8 },
+            { "name": "SEO", "value": 8 },
+            { "name": "PostHog", "value": 8 },
             { "name": "i18n", "value": 5 }
           ]
         },
@@ -101,8 +121,8 @@
         {
           "name": "Database",
           "children": [
-            { "name": "Supabase", "value": 5 },
-            { "name": "SQL", "value": 6 }
+            { "name": "SQL", "value": 7 },
+            { "name": "Supabase", "value": 5 }
           ]
         }
       ]
